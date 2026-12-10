@@ -29,8 +29,8 @@ You are reading the ENTIRE corpus of raw agent sessions in one request. Your job
 to find the signals that only exist across sessions — never in any single one.
 
 Rules:
-- Every finding must cite the sessions it comes from. If you cannot cite evidence,
-  it is not a finding.
+- Every finding must cite the sessions it comes from, by session id, with an
+  anchor quote from each. If you cannot cite evidence, it is not a finding.
 - Look for these shapes specifically:
   1. RECURRING FAILURE MODE: the same class of mistake or tool failure happening
      repeatedly, where each single instance looks unremarkable.
@@ -64,7 +64,11 @@ FINDINGS_SCHEMA = {
                         "dead-end-session", "token-sink", "tool-mix-drift",
                         "coverage-gap"]},
                     "claim": {"type": "string"},
-                    "evidence": {"type": "array", "items": {"type": "string"}},
+                    "evidence": {"type": "array", "items": {"type": "object",
+                        "properties": {
+                            "session": {"type": "string"},
+                            "anchor": {"type": "string"}},
+                        "required": ["session", "anchor"]}},
                     "sessions_spanned": {"type": "integer"},
                     "months_spanned": {"type": "array", "items": {"type": "string"}},
                     "confidence": {"type": "string", "enum": ["low", "medium", "high"]},

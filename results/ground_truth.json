@@ -1,0 +1,30 @@
+{
+  "preregistered_utc": "FILL BEFORE RUNNING THE ARMS — commit with a git timestamp",
+  "note": "Pre-registration is the integrity mechanism: write this list from your own knowledge of how you work BEFORE either arm runs. Each item = a pattern you already know is true of your sessions. expected_sessions may be partial ids (last 8-12 chars are tolerated by the matcher).",
+  "items": [
+    {
+      "id": "gt-01",
+      "shape": "recurring-failure-mode",
+      "claim": "e.g. 'repeatedly issues a broad directory listing before reading the specific file that was asked for'",
+      "expected_sessions": ["", ""]
+    },
+    {
+      "id": "gt-02",
+      "shape": "correction-archaeology",
+      "claim": "e.g. 'when a tool call fails, tends to retry the same call unchanged instead of re-reading the error'",
+      "expected_sessions": ["", ""]
+    },
+    {
+      "id": "gt-03",
+      "shape": "token-sink",
+      "claim": "e.g. 'one pattern dominates token spend across the corpus'",
+      "expected_sessions": ["", ""]
+    },
+    {
+      "id": "gt-04",
+      "shape": "coverage-gap",
+      "claim": "e.g. 'something never done across all sessions that should have been'",
+      "expected_sessions": ["", ""]
+    }
+  ]
+}

@@ -33,7 +33,13 @@ EVIDENCE_CHAR_CAP = 6000  # Snap's state stays small: claim + trimmed evidence
 
 
 def build_state(finding):
-    evidence = "\n".join(finding.get("evidence", []))[:EVIDENCE_CHAR_CAP]
+    parts = []
+    for e in finding.get("evidence", [])[:12]:
+        if isinstance(e, dict):
+            parts.append("session %s: %s" % (e.get("session", "?"), e.get("anchor", "")))
+        else:
+            parts.append(str(e))
+    evidence = "\n".join(parts)[:EVIDENCE_CHAR_CAP]
     return ("CLAIM: %s\n\nEVIDENCE (excerpts from agent sessions):\n%s"
             % (finding["claim"], evidence))
 
