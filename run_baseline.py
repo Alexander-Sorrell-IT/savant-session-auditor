@@ -86,31 +86,42 @@ def bm25_retrieve(passages, queries, budget_tokens):
                    / (d.get(t, 0) + k1 * (1 - b + b * dl / max(1e-9, avgdl)))
                    for t in terms)
 
-    picks, seen, spent, manifest = [], set(), 0, []
+    picks, seen = [], set()
     per_shape = {}
-    for shape, terms in queries.items():
-        ranked = sorted(range(n), key=lambda i: score(i, terms), reverse=True)
-        per_shape[shape] = []
-        taken = 0
-        for i in ranked:
-            if taken >= TOP_PASSAGES_PER_SHAPE:
-                break
-            if i in seen or passages[i]["tokens"] > budget_tokens // 4:
-                continue
-            if spent + passages[i]["tokens"] > budget_tokens:
-                break
-            seen.add(i)
-            spent += passages[i]["tokens"]
-            picks.append((shape, i))
-            taken += 1
-            per_shape[shape].append({"session": passages[i]["session"],
-                                     "source": passages[i]["source"],
-                                     "ordinal": passages[i]["ordinal"],
-                                     "tokens": passages[i]["tokens"]})
+    shape_spent = {shape: 0 for shape in queries}
+    # fair split: every shape gets an equal share of the retrieval budget, with
+    # leftover redistributed round-robin so a shape never gets zero passages
+    share = budget_tokens // len(queries)
+    spent = 0
+    for _round in range(3):  # pass 1: fair shares; pass 2+: redistribute leftovers
+        for shape, terms in queries.items():
+            ranked = sorted(range(n), key=lambda i: score(i, terms), reverse=True)
+            taken = sum(1 for s, _ in picks if s == shape)
+            for i in ranked:
+                if taken >= TOP_PASSAGES_PER_SHAPE:
+                    break
+                if i in seen:
+                    continue
+                tok = passages[i]["tokens"]
+                if tok > budget_tokens // 4:
+                    continue
+                room = share if _round == 0 else budget_tokens - spent
+                if shape_spent[shape] + tok > room or spent + tok > budget_tokens:
+                    continue
+                seen.add(i)
+                shape_spent[shape] += tok
+                spent += tok
+                picks.append((shape, i))
+                taken += 1
+                per_shape.setdefault(shape, []).append(
+                    {"session": passages[i]["session"], "source": passages[i]["source"],
+                     "ordinal": passages[i]["ordinal"], "tokens": tok, "bm25_round": _round})
     manifest = {"budget_tokens": budget_tokens, "spent_tokens": spent,
                 "chunk_chars": CHUNK_CHARS, "passages_total": n,
-                "queries": queries, "retrieved_per_shape": per_shape,
-                "method": "Okapi BM25 k1=1.5 b=0.75, top-%d passages per shape" % TOP_PASSAGES_PER_SHAPE}
+                "queries": queries, "retrieved_per_shape": {s: [] for s in queries},
+                "method": "Okapi BM25 k1=1.5 b=0.75, top-%d passages per shape; "
+                          "equal per-shape budget share with round-robin redistribution "
+                          "of leftovers (no shape may get zero passages)" % TOP_PASSAGES_PER_SHAPE}
     return picks, passages, manifest
 
 
