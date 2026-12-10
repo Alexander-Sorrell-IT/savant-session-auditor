@@ -105,6 +105,10 @@ FINDINGS_SCHEMA = {
 def load_corpus(corpus_dir, max_est_tokens=None):
     """Load corpus text in chronological order (manifest mtime)."""
     corpus_dir = Path(corpus_dir)
+    if not (corpus_dir / "manifest.json").exists():
+        raise SystemExit("FATAL: %s/manifest.json not found — run "
+                         "python3 build_corpus.py --out corpus first. The corpus is "
+                         "machine-local and deliberately not in the repo." % corpus_dir)
     manifest = json.loads((corpus_dir / "manifest.json").read_text())
     sessions = sorted(manifest["sessions"], key=lambda s: s["mtime"])
     texts, total_est, kept = [], 0, 0
