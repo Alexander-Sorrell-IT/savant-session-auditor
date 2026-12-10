@@ -3,4 +3,5 @@ corpus/
 .env
 __pycache__/
 *.pyc
-.DS_Storeresults/frames/
+.DS_Store
+results/frames/
