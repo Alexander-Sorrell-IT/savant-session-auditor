@@ -25,7 +25,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from run_audit import SYSTEM_PROMPT, FINDINGS_SCHEMA, call_savant, estimate_tokens
+from run_audit import SYSTEM_PROMPT, FINDINGS_SCHEMA, call_savant
+from build_corpus import estimate_tokens
 
 CHUNK_CHARS = 3000
 RETRIEVAL_TOKEN_BUDGET = 100_000   # the "short context" the baseline gets
