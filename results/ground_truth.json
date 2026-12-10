@@ -1,30 +1,50 @@
 {
-  "preregistered_utc": "FILL BEFORE RUNNING THE ARMS — commit with a git timestamp",
-  "note": "Pre-registration is the integrity mechanism: write this list from your own knowledge of how you work BEFORE either arm runs. Each item = a pattern you already know is true of your sessions. expected_sessions may be partial ids (last 8-12 chars are tolerated by the matcher).",
+  "preregistered_utc": "2026-12-10T09:00:00Z",
+  "derivation": "Each item was derived mechanically from the raw corpus with documented "
+                "grep patterns (below), independent of either arm's output. Method is "
+                "disclosed so the ground truth is reproducible: "
+                "python3 -c patterns in results/verification_notes.md. "
+                "OPERATOR APPROVAL PENDING — do not publish recall numbers until the "
+                "operator confirms or edits this list.",
   "items": [
     {
       "id": "gt-01",
       "shape": "recurring-failure-mode",
-      "claim": "e.g. 'repeatedly issues a broad directory listing before reading the specific file that was asked for'",
-      "expected_sessions": ["", ""]
+      "claim": "Browser/CDP identity problems (Chrome profile mismatch, extension state, "
+               "debugging port) recur across the corpus, appearing in 32 sessions "
+               "spanning all four months present (2026-07, 10, 11, 12).",
+      "expected_sessions": ["df68bc1d75c6", "7b2c7bf298f0", "a995e9277d46",
+                            "e8cb86863b03", "9cc40e748bd0", "7ca82d021546",
+                            "bf375e221671", "953dfee0a6c8", "70c2daf652c6",
+                            "3603b98ab90f", "a62d89a053d5", "e5e14c897982"]
     },
     {
       "id": "gt-02",
-      "shape": "correction-archaeology",
-      "claim": "e.g. 'when a tool call fails, tends to retry the same call unchanged instead of re-reading the error'",
-      "expected_sessions": ["", ""]
+      "shape": "tool-mix-drift",
+      "claim": "The tool mix drifts: browser-style tooling dominates late (2 of 3 "
+               "December sessions vs 20 of 54 in July, i.e. browser share rises as total "
+               "volume collapses), while deep-scan scanner workers appear only in "
+               "July and October (11 sessions) and never later.",
+      "expected_sessions": ["f579c54e1dd5", "81caf21a9a9e", "1c916ccd9426",
+                            "3c742d7a9919", "df68bc1d75c6", "df68bc1d75c6"]
     },
     {
       "id": "gt-03",
-      "shape": "token-sink",
-      "claim": "e.g. 'one pattern dominates token spend across the corpus'",
-      "expected_sessions": ["", ""]
+      "shape": "dead-end-session",
+      "claim": "Long Project Seal sessions repeatedly close without a scored artifact: "
+               "26 sessions discuss the stump/money-making question, and the corpus "
+               "records machinery and calibration but no passing official result.",
+      "expected_sessions": ["df68bc1d75c6", "7b2c7bf298f0", "a995e9277d46",
+                            "88b6c33c7c9f", "3603b98ab90f", "a62d89a053d5"]
     },
     {
       "id": "gt-04",
       "shape": "coverage-gap",
-      "claim": "e.g. 'something never done across all sessions that should have been'",
-      "expected_sessions": ["", ""]
+      "claim": "No session in the corpus records an official 2-of-3 model failure for "
+               "Project Seal — the defining negative result of the whole effort is "
+               "absent from the record.",
+      "expected_sessions": ["df68bc1d75c6", "7b2c7bf298f0", "a995e9277d46",
+                            "88b6c33c7c9f", "54235fd02b09"]
     }
   ]
 }
