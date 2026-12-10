@@ -62,6 +62,7 @@ Rules:
 - Report the JOINT pattern, not the instance: "this happened N times across M
   sessions spanning K months" beats quoting one example.
 - Do not summarize sessions individually. Aggregate across the whole corpus.
+- The playbook must be concrete and actionable.
 
 Return strict JSON only, matching the schema provided."""
 
