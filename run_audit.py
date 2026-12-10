@@ -20,6 +20,23 @@ import urllib.request
 import urllib.error
 from pathlib import Path
 
+
+def load_dotenv(path=".env"):
+    """Local-only credential loader. .env is gitignored and never committed;
+    existing environment variables always win."""
+    p = Path(path)
+    if not p.exists():
+        return
+    for line in p.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip())
+
+
+load_dotenv()
+
 BASE_URL = "https://api.subq.ai/v1"
 MODEL = "subq-savant-1.4"  # pinned on purpose: see README + build_corpus.py policy
 
@@ -84,18 +101,21 @@ FINDINGS_SCHEMA = {
 }
 
 
-def load_corpus(corpus_dir):
+def load_corpus(corpus_dir, max_est_tokens=None):
     """Load corpus text in chronological order (manifest mtime)."""
     corpus_dir = Path(corpus_dir)
     manifest = json.loads((corpus_dir / "manifest.json").read_text())
     sessions = sorted(manifest["sessions"], key=lambda s: s["mtime"])
-    texts, total_est = [], 0
+    texts, total_est, kept = [], 0, 0
     for s in sessions:
+        if max_est_tokens is not None and total_est >= max_est_tokens:
+            break
         p = corpus_dir / ("%s__%s.txt" % (s["source"], s["session"]))
         if p.exists():
             texts.append(p.read_text(encoding="utf-8"))
             total_est += s["est_tokens"]
-    return "\n\n".join(texts), total_est, len(sessions)
+            kept += 1
+    return "\n\n".join(texts), total_est, kept
 
 
 def build_prompt(corpus_text, total_est, session_count):
@@ -138,10 +158,12 @@ def main():
     ap.add_argument("--corpus", default="corpus")
     ap.add_argument("--out", default="results")
     ap.add_argument("--effort", default="high", choices=["low", "high", "max"])
+    ap.add_argument("--max-est-tokens", type=int, default=None,
+                    help="truncate corpus to this estimated token count (probe runs)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    corpus_text, total_est, session_count = load_corpus(args.corpus)
+    corpus_text, total_est, session_count = load_corpus(args.corpus, args.max_est_tokens)
     system, user = build_prompt(corpus_text, total_est, session_count)
 
     print("corpus: %d sessions, ~%d estimated tokens" % (session_count, total_est))
