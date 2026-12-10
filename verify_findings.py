@@ -22,6 +22,22 @@ import urllib.request
 import urllib.error
 from pathlib import Path
 
+
+def load_dotenv(path=".env"):
+    """Local-only credential loader. .env is gitignored and never committed."""
+    p = Path(path)
+    if not p.exists():
+        return
+    for line in p.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip())
+
+
+load_dotenv()
+
 SNAP_URL = "https://api.subq.ai/v1/systemone"
 SNAP_MODEL = "subq-snap-1.3"
 

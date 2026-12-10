@@ -1,0 +1,81 @@
+{
+  "thresholds": {
+    "supported": 0.7,
+    "cross_session": 0.6
+  },
+  "model": "subq-snap-1.3",
+  "verdicts": [
+    {
+      "id": "F1",
+      "shape": "recurring-failure-mode",
+      "claim": "Model-endpoint failures (timeout, rate limit, context cap) voided whole benchmark attempts repeatedly, and the operator responded by building throttling and void-and-rerun machinery rather than by comparing arms on unequal footing.",
+      "supported_p": 0.8863031268119812,
+      "cross_session_p": 0.8815146684646606,
+      "verdict": "accepted"
+    },
+    {
+      "id": "F2",
+      "shape": "recurring-failure-mode",
+      "claim": "The agent repeatedly treated a cheap proxy signal as proof that the real thing was configured or that an intervention had taken effect, and only discovered the gap after wasted runs.",
+      "supported_p": 0.8814271092414856,
+      "cross_session_p": 0.9877358078956604,
+      "verdict": "accepted"
+    },
+    {
+      "id": "F3",
+      "shape": "correction-archaeology",
+      "claim": "The human repeatedly killed the turn at exactly the verification step - the save-and-reload check, the README reapply plus test run, the tool call in progress - so verification work was the most frequently rejected work.",
+      "supported_p": 0.9303174018859863,
+      "cross_session_p": 0.977174699306488,
+      "verdict": "accepted"
+    },
+    {
+      "id": "F4",
+      "shape": "correction-archaeology",
+      "claim": "The same misread of the user's question, followed by the same apology, is recorded six times across two dates - either a genuinely recurring misread or a replayed log; either way it is the most repeated exchange in the corpus.",
+      "supported_p": 0.9052003026008606,
+      "cross_session_p": 0.021039683371782303,
+      "verdict": "rejected"
+    },
+    {
+      "id": "F5",
+      "shape": "token-sink",
+      "claim": "Watching long jobs consumed many turns: each 30-minute Monitor expiry produced only a boilerplate notice and an immediate identical re-arm, with zero-to-four events of actual value per cycle.",
+      "supported_p": 0.885850191116333,
+      "cross_session_p": 0.058324676007032394,
+      "verdict": "rejected"
+    },
+    {
+      "id": "F6",
+      "shape": "token-sink",
+      "claim": "A large share of input budget went to verbatim re-injection of the same context: the same five-entry MEMORY.md block and the same several-hundred-word screen/browser instruction block were resent on nearly every turn.",
+      "supported_p": 0.7200753092765808,
+      "cross_session_p": 0.5580210089683533,
+      "verdict": "rejected"
+    },
+    {
+      "id": "F7",
+      "shape": "tool-mix-drift",
+      "claim": "Working style moved from prose-only reasoning with the browser described in text, to MCP app tools plus memory writes, to shell orchestration with background jobs, monitors and structured user questions, to live browser-profile automation.",
+      "supported_p": 0.9980871677398682,
+      "cross_session_p": 0.9961987137794495,
+      "verdict": "accepted"
+    },
+    {
+      "id": "F8",
+      "shape": "dead-end-session",
+      "claim": "A whole conversation produced no useful output: five identical greetings, each answered with a no-tool-activity placeholder, then two hard failures and a retry that also failed.",
+      "supported_p": 0.40812355279922485,
+      "cross_session_p": 0.009045800194144249,
+      "verdict": "rejected"
+    },
+    {
+      "id": "F9",
+      "shape": "coverage-gap",
+      "claim": "The OmniCLI roster advertises verification tools - registry_search, consult_provider, verify_http, verify_code, analyze_python_security, verify_consensus - but the corpus never shows a single call to any of them, even in work whose whole subject is verification. Relatedly, the only test-suite invocation visible was rejected before it ran.",
+      "supported_p": 0.7816102504730225,
+      "cross_session_p": 0.6448611617088318,
+      "verdict": "accepted"
+    }
+  ]
+}

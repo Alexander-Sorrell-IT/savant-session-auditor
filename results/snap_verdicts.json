@@ -1,0 +1,57 @@
+{
+  "thresholds": {
+    "supported": 0.7,
+    "cross_session": 0.6
+  },
+  "model": "subq-snap-1.3",
+  "verdicts": [
+    {
+      "id": "F1",
+      "shape": "recurring-failure-mode",
+      "claim": "The same browser/profile deadlock recurred whenever the agent tried to drive the user's signed-in Chrome: the extension, the profile and the CDP port were never in one consistent place, and the agent kept asking the user to reconfigure instead of switching strategy.",
+      "supported_p": 0.20394501090049744,
+      "cross_session_p": 0.2862296402454376,
+      "verdict": "rejected"
+    },
+    {
+      "id": "F2",
+      "shape": "token-sink",
+      "claim": "The corpus contains the same long Project Seal conversation many times over. The identical opening user message appears in 14 session records, so the corpus's apparent 'work volume' is inflated by replays of one conversation.",
+      "supported_p": 0.6227394342422485,
+      "cross_session_p": 0.9996534585952759,
+      "verdict": "rejected"
+    },
+    {
+      "id": "F3",
+      "shape": "correction-archaeology",
+      "claim": "The user repeatedly had to correct the same two things: read the code, not the README, and stop framing solo/hackathon-scale output as a weakness. The agent acknowledged each correction, then hit the same framing again in later sessions.",
+      "supported_p": 0.37951087951660156,
+      "cross_session_p": 0.9943645000457764,
+      "verdict": "rejected"
+    },
+    {
+      "id": "F4",
+      "shape": "dead-end-session",
+      "claim": "Long sessions kept ending in the same no-money state: hundreds of records spent on planning, candidate generation and calibration, with the same closing summary 'not yet a money-making system'. The length did not convert into a scored Seal result.",
+      "supported_p": 0.9580948352813721,
+      "cross_session_p": 0.9927430152893066,
+      "verdict": "accepted"
+    },
+    {
+      "id": "F5",
+      "shape": "coverage-gap",
+      "claim": "Across the Seal sessions, the agent never recorded an official 2-of-3 GPT-5.5 failure: every observed attempt was answered correctly (0/7, then 9 valid attempts all correct). The work produced calibration and machinery, not a proven stump.",
+      "supported_p": 0.9969744682312012,
+      "cross_session_p": 0.991287887096405,
+      "verdict": "accepted"
+    },
+    {
+      "id": "F6",
+      "shape": "tool-mix-drift",
+      "claim": "The tool mix shifted over the corpus from text-only Codex scan workers in July to browser/CDP automation and then to hosted-model benchmark orchestration with Docker and GitHub in November. The working style moved from parallel narrow scans to one long-running operator juggling infrastructure.",
+      "supported_p": 0.8870182633399963,
+      "cross_session_p": 0.9922425746917725,
+      "verdict": "accepted"
+    }
+  ]
+}

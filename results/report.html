@@ -1,0 +1,135 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>session audit</title>
+<style>
+  body { font-family: -apple-system, "SF Mono", Menlo, monospace; background:#fafafa;
+         color:#111111; max-width: 860px; margin: 40px auto; padding: 0 20px; line-height: 1.5; }
+  h1 { font-size: 22px; border-bottom: 3px solid #ea5324; padding-bottom: 8px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color:#ea5324;
+       margin-top: 36px; }
+  .sub { color:#666; font-size: 13px; }
+  .card { border: 1px solid #e2e2e2; border-left: 4px solid #ea5324; background: #fff;
+          padding: 14px 16px; margin: 14px 0; }
+  .cardhead { display: flex; gap: 10px; align-items: baseline; font-size: 12px;
+              text-transform: uppercase; letter-spacing: .06em; }
+  .shape { color: #ea5324; font-weight: 700; }
+  .conf { color:#999; margin-left: auto; }
+  .claim { font-size: 16px; margin: 8px 0 4px; font-weight: 600; }
+  .meta { color:#777; font-size: 12px; margin-bottom: 8px; }
+  .evs { font-size: 13px; }
+  .ev { border-left: 2px solid #eee; padding: 2px 10px; margin: 4px 0; color:#333; }
+  .sid { color:#999; font-size: 11px; }
+  .pb { margin-top: 8px; font-size: 13px; color: #ea5324; }
+  .chip { font-size: 10px; padding: 2px 7px; border-radius: 9px; }
+  .acc { background:#e8f4e8; color:#2c6b2c; }
+  .rej { background:#fbe9e7; color:#a33; }
+  .abl { background:#fff; border:1px solid #e2e2e2; padding:12px; font-size:12px;
+         white-space: pre-wrap; }
+  footer { margin-top: 48px; font-size: 11px; color:#999; border-top: 1px solid #e2e2e2;
+           padding-top: 10px; }
+</style></head><body>
+<h1>Session audit &#8212; 6 sessions, ~2,561,048 tokens, one request</h1>
+<div class="sub">Snap adjudication: 3 accepted / 6 findings &nbsp;|&nbsp; 2026-07-12,2026-12-07,2026-07-12 to 2026-12-07 months of agent history &nbsp;|&nbsp;
+tokens are SubQ usage.prompt_tokens from the live run where available</div>
+
+    <div class="card">
+      <div class="cardhead">
+        <span class="shape">recurring-failure-mode</span><span class="chip rej">SNAP REJECTED</span>
+        <span class="conf">high confidence</span>
+      </div>
+      <div class="claim">The same browser/profile deadlock recurred whenever the agent tried to drive the user&#x27;s signed-in Chrome: the extension, the profile and the CDP port were never in one consistent place, and the agent kept asking the user to reconfigure instead of switching strategy.</div>
+      <div class="meta">spans 5 session(s) across 2026-07,2026-12 month(s)</div>
+      <div class="evs"><div class="ev"><span class="sid">df68bc1d75c6</span> The current blocker is simple: the extension is enabled in Chrome **Profile 2**, while Profile 1 is currently active.</div><div class="ev"><span class="sid">54235fd02b09</span> how di dyou lauch te brwoer iit si trahs  i tried to sign in via google an dnothign happen</div><div class="ev"><span class="sid">c2c38550-0ff2-4c86-8bdf-910535fe2ec6</span> which is hwy is adto open in the fuicn proieflei i todl you topoen in in</div></div>
+      <div class="pb">&#8594; Before any browser task, run one health check: same Chrome profile, signed-in account, extension enabled, CDP port answering. If it fails once, stop retrying the same path: switch to manual paste, or ask for one sign-in inside a dedicated debuggable profile. Never ask the user to &#x27;just configure it&#x27; twice.</div>
+    </div>
+    <div class="card">
+      <div class="cardhead">
+        <span class="shape">token-sink</span><span class="chip rej">SNAP REJECTED</span>
+        <span class="conf">high confidence</span>
+      </div>
+      <div class="claim">The corpus contains the same long Project Seal conversation many times over. The identical opening user message appears in 14 session records, so the corpus&#x27;s apparent &#x27;work volume&#x27; is inflated by replays of one conversation.</div>
+      <div class="meta">spans 14 session(s) across 2026-07 month(s)</div>
+      <div class="evs"><div class="ev"><span class="sid">df68bc1d75c6</span> i wnat you to read the fodler on my desop seal and tell meonce you have done so</div><div class="ev"><span class="sid">7b2c7bf298f0</span> i wnat you to read the fodler on my desop seal and tell meonce you have done so</div><div class="ev"><span class="sid">e8cb86863b03</span> i wnat you to read the fodler on my desop seal and tell meonce you have done so</div><div class="ev"><span class="sid">a995e9277d46</span> i wnat you to read the fodler on my desop seal and tell meonce you have done so</div></div>
+      <div class="pb">&#8594; Deduplicate by conversation hash before any token or progress analysis. Keep one canonical session per conversation; treat replays as one data point, not 14.</div>
+    </div>
+    <div class="card">
+      <div class="cardhead">
+        <span class="shape">correction-archaeology</span><span class="chip rej">SNAP REJECTED</span>
+        <span class="conf">high confidence</span>
+      </div>
+      <div class="claim">The user repeatedly had to correct the same two things: read the code, not the README, and stop framing solo/hackathon-scale output as a weakness. The agent acknowledged each correction, then hit the same framing again in later sessions.</div>
+      <div class="meta">spans 2 session(s) across 2026-10 month(s)</div>
+      <div class="evs"><div class="ev"><span class="sid">d94708c2-c3bf-4579-995a-e73ee80d7530</span> did I fucking tell you to read the read me? I said read my work reading a goddamn read me. It&#x27;s not reading the work that&#x27;s reading the fucking summary file. I said read the fucking code.</div><div class="ev"><span class="sid">838ed4f6-19da-4a7e-8001-ec1fb5b1387b</span> You read four fucking programs that&#x27;s it Fucking read the rest you lazy fuck you had four programs out of like 100 fucking repositories and said yeah this is enough.</div></div>
+      <div class="pb">&#8594; When the user says &#x27;read my work&#x27;, start with code, tests and file trees, not READMEs. When describing solo output, state scope and speed as facts; never append &#x27;no team&#x27; as a caveat unless the user asks about team work.</div>
+    </div>
+    <div class="card">
+      <div class="cardhead">
+        <span class="shape">dead-end-session</span><span class="chip acc">SNAP ACCEPTED</span>
+        <span class="conf">high confidence</span>
+      </div>
+      <div class="claim">Long sessions kept ending in the same no-money state: hundreds of records spent on planning, candidate generation and calibration, with the same closing summary &#x27;not yet a money-making system&#x27;. The length did not convert into a scored Seal result.</div>
+      <div class="meta">spans 3 session(s) across 2026-07,2026-11 month(s)</div>
+      <div class="evs"><div class="ev"><span class="sid">54235fd02b09</span> So yes, we have built much of the machinery. But until one question passes testing and receives approval, we should call it a promising system—not a money-making system.</div><div class="ev"><span class="sid">1a3f6c26-fc6a-450b-aa5c-6f6ae67fadfc</span> we have not proven the money-making result until one candidate gets at least **2 wrong answers across 3 fresh GPT‑5.5 Pro Extended runs**.</div><div class="ev"><span class="sid">df68bc1d75c6</span> The factory confirms **zero saved qualifying sessions and zero proven stumps**.</div></div>
+      <div class="pb">&#8594; Put a hard stop on planning loops: after three turns with no newly scored artifact, force one official test run or close the line. Count only scored runs and paid approvals as progress.</div>
+    </div>
+    <div class="card">
+      <div class="cardhead">
+        <span class="shape">coverage-gap</span><span class="chip acc">SNAP ACCEPTED</span>
+        <span class="conf">high confidence</span>
+      </div>
+      <div class="claim">Across the Seal sessions, the agent never recorded an official 2-of-3 GPT-5.5 failure: every observed attempt was answered correctly (0/7, then 9 valid attempts all correct). The work produced calibration and machinery, not a proven stump.</div>
+      <div class="meta">spans 3 session(s) across 2026-07,2026-11 month(s)</div>
+      <div class="evs"><div class="ev"><span class="sid">df68bc1d75c6</span> Our observed stump rate is currently **0/7**.</div><div class="ev"><span class="sid">1a3f6c26-fc6a-450b-aa5c-6f6ae67fadfc</span> GPT‑5.5 has answered all **9 valid attempts** correctly</div><div class="ev"><span class="sid">54235fd02b09</span> Therefore, we have not yet produced a proven stump.</div></div>
+      <div class="pb">&#8594; Instrument &#x27;official runs&#x27; as a first-class number: three fresh chats, full responses, share links, 2/3 failures. Do not let probe generation, candidate cards or browser setup count as progress toward that number.</div>
+    </div>
+    <div class="card">
+      <div class="cardhead">
+        <span class="shape">tool-mix-drift</span><span class="chip acc">SNAP ACCEPTED</span>
+        <span class="conf">medium confidence</span>
+      </div>
+      <div class="claim">The tool mix shifted over the corpus from text-only Codex scan workers in July to browser/CDP automation and then to hosted-model benchmark orchestration with Docker and GitHub in November. The working style moved from parallel narrow scans to one long-running operator juggling infrastructure.</div>
+      <div class="meta">spans 3 session(s) across 2026-07,2026-11 month(s)</div>
+      <div class="evs"><div class="ev"><span class="sid">f579c54e1dd5</span> I’m starting the assigned deep-scan discovery worker. I’ll read the required guidance and parent worklists first, then review only the specified repository target and write the complete worker artifact set under the provided deep-discovery directory.</div><div class="ev"><span class="sid">1a3f6c26-fc6a-450b-aa5c-6f6ae67fadfc</span> The browser problem is solved: we now have a persistent Playwright connection to the correct account and can reliably fill, send, screenshot, and read GPT‑5.5 chats.</div><div class="ev"><span class="sid">838ed4f6-19da-4a7e-8001-ec1fb5b1387b</span> The full run is going on NVIDIA&#x27;s Nemotron Ultra, launched at 01:21.</div></div>
+      <div class="pb">&#8594; Keep scanner work and operator work separate: parallel Codex workers for breadth, one orchestrator for browser and benchmark work, with explicit health checks before a long run. Do not let one long operator session absorb the whole budget without milestones.</div>
+    </div>
+<h2>Playbook</h2>
+<ul><li>Deduplicate sessions by conversation hash first: the same Project Seal conversation appears in 14 session records.</li><li>Use one browser identity per task: same profile, same signed-in account, extension enabled, CDP port answering. If that check fails once, switch to manual or ask for one sign-in; do not loop.</li><li>Measure only scored artifacts: official GPT-5.5 runs, paid approvals, graded benchmark attempts. Planning, candidate cards and browser setup are not progress.</li><li>Cap planning loops: after three turns without a newly scored artifact, force one official run or close the line.</li><li>When reading the user&#x27;s work, start with code, tests and file trees. Never use READMEs as the primary read.</li><li>Describe solo output as scope and speed, not as &#x27;no team&#x27; unless the user asks about team work.</li><li>For harness benchmarks, freeze dev/test splits before running, void infrastructure failures uniformly, and keep one shared throttle so no arm is penalized for provider limits.</li><li>For long-horizon agents, enforce deliverable-before-deadline and cap tool-result size; both directly address the observed &#x27;quit before delivering&#x27; failures.</li></ul>
+<h2>Ablation</h2><pre class="abl"># Ablation: whole-context vs. retrieval
+
+Ground truth: 4 items, pre-registered FILL BEFORE RUNNING THE ARMS — commit with a git timestamp.
+
+Matching rule (deterministic): same shape + &gt;=1 expected session cited.
+
+**Ground-truth recall: PENDING** — items not yet pre-registered.
+
+
+## Joint-claim quality (Snap adjudication, same gate both arms)
+
+| Arm | Findings | Snap-accepted | Support pass | Mean supported | Mean cross-session | Cross-session failures (spans&gt;1, p&lt;0.5) |
+|---|---|---|---|---|---|---|
+| C: retrieval | 9 | 5 | 8 | 0.822 | 0.570 | 0 |
+| A: whole context | 6 | 3 | 3 | 0.675 | 0.876 | 1 |
+
+## Per-finding detail
+
+| Arm | Finding | Shape | Sessions spanned | supported p | cross-session p | Verdict |
+|---|---|---|---|---|---|---|
+| A: whole context | F1 | recurring-failure-mode | 5 | 0.204 | 0.286 | rejected |
+| A: whole context | F2 | token-sink | 14 | 0.623 | 1.000 | rejected |
+| A: whole context | F3 | correction-archaeology | 2 | 0.380 | 0.994 | rejected |
+| A: whole context | F4 | dead-end-session | 3 | 0.958 | 0.993 | accepted |
+| A: whole context | F5 | coverage-gap | 3 | 0.997 | 0.991 | accepted |
+| A: whole context | F6 | tool-mix-drift | 3 | 0.887 | 0.992 | accepted |
+| C: retrieval | F1 | recurring-failure-mode | 3 | 0.886 | 0.882 | accepted |
+| C: retrieval | F2 | recurring-failure-mode | 2 | 0.881 | 0.988 | accepted |
+| C: retrieval | F3 | correction-archaeology | 3 | 0.930 | 0.977 | accepted |
+| C: retrieval | F4 | correction-archaeology | 1 | 0.905 | 0.021 | rejected |
+| C: retrieval | F5 | token-sink | 1 | 0.886 | 0.058 | rejected |
+| C: retrieval | F6 | token-sink | 2 | 0.720 | 0.558 | rejected |
+| C: retrieval | F7 | tool-mix-drift | 4 | 0.998 | 0.996 | accepted |
+| C: retrieval | F8 | dead-end-session | 1 | 0.408 | 0.009 | rejected |
+| C: retrieval | F9 | coverage-gap | 2 | 0.782 | 0.645 | accepted |
+
+Reading: the retrieval arm produces locally well-supported observations that fail the cross-session gate (evidence anchored in one chunk cannot establish a joint pattern); the whole-context arm produces genuinely cross-session claims that sometimes outrun their quoted evidence. Neither is trusted without the gate.</pre>
+<footer>Generated by report.py. Corpus is local-only and never published; this report is
+the public artifact. Built for The Contextmaxxing Competition.</footer>
+</body></html>

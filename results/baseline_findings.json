@@ -1,0 +1,159 @@
+{
+  "corpus_months": ["2026-07", "2026-10", "2026-11", "2026-12"],
+  "findings": [
+    {
+      "claim": "Model-endpoint failures (timeout, rate limit, context cap) voided whole benchmark attempts repeatedly, and the operator responded by building throttling and void-and-rerun machinery rather than by comparing arms on unequal footing.",
+      "confidence": "high",
+      "evidence": [
+        {"anchor": "Error: Agent stopped: retry:timeout / ollama/nvidia/nemotron-3-ultra-550b-a55b: retry:timeout", "session": "ali-benchmark, claude-code, AF C3 inspect (Bash on logs/world/hosted/AF/C3-r1), 2026-11-20T07:43:01"},
+        {"anchor": "[01:42:57] AF C3 r1: pass=False 0/3 json=False", "session": "ali-benchmark, claude-code, monitor event, 2026-11-20T07:42:57"},
+        {"anchor": "[APEX] AF2 world227_tg_02: status=failed score=None (951s) rc=1 then Error: Agent stopped: retry:timeout / ollama/mistralai/mistral-large-4-1t-a52b: retry:timeout", "session": "ali-benchmark, claude-code, APEX dev watcher + Bash inspect, 2026-11-20T10:34:03 to 10:34:07"},
+        {"anchor": "An attempt is VOID if the launcher failed (rc 127) or it ended because the model endpoint failed", "session": "ali-benchmark, claude-code, writing runner/sweep_void.py, 2026-11-20T07:43:54"},
+        {"anchor": "NVIDIA's free quota for Nemotron allows only about 3-5 agent calls per minute.", "session": "ali-benchmark, claude-code, 2026-11-20T09:00:30"},
+        {"anchor": "Limit 7000, Requested 9017", "session": "ali-benchmark, claude-code, Groq qwen/qwen3.8-27b error, 2026-11-20T06:36"},
+        {"anchor": "Anthropic rate-limited every one of 3 attempts", "session": "OpenMausBot gateway chat (no timestamp in subset), adjacent to 2026-11-01T04:58:55 reply"},
+        {"anchor": "HTTP 429: Usage credits are required for this model.", "session": "OpenMausBot gateway chat (no timestamp in subset)"}
+      ],
+      "id": "F1",
+      "months_spanned":  ["2026-11"],
+      "playbook_action": "Log a void rate per arm and refuse to compare arms until their void rates are equal; keep one shared relay with a global RPM throttle in front of every arm so no harness is penalized for its own retry policy.",
+      "sessions_spanned": 3,
+      "shape": "recurring-failure-mode"
+    },
+    {
+      "claim": "The agent repeatedly treated a cheap proxy signal as proof that the real thing was configured or that an intervention had taken effect, and only discovered the gap after wasted runs.",
+      "confidence": "high",
+      "evidence": [
+        {"anchor": "Pro was selected, but the underlying model was still", "session": "Project Seal, codex, 2026-07-23T02:52:28"},
+        {"anchor": "so the pipeline works end to end", "session": "ali-benchmark, claude-code, 2026-11-20T07:20:17"},
+        {"anchor": "Those C results are void.", "session": "ali-benchmark, claude-code, 2026-11-20T15:13:58 (every editor session timed out, so every improved candidate was identical to stock)"},
+        {"anchor": "it was unjustified", "session": "Project Seal, codex, 2026-07-24T02:40:54"},
+        {"anchor": "the previous automation never actually submitted the probe", "session": "Project Seal, codex, 2026-07-23T03:06:30"}
+      ],
+      "id": "F2",
+      "months_spanned": ["2026-07", "2026-11"],
+      "playbook_action": "Before measuring any intervention, hash the artifact and abort if it equals the baseline; when checking a setting, read back the exact selector value (model name, memory flag), never the mode label.",
+      "sessions_spanned": 2,
+      "shape": "recurring-failure-mode"
+    },
+    {
+      "claim": "The human repeatedly killed the turn at exactly the verification step - the save-and-reload check, the README reapply plus test run, the tool call in progress - so verification work was the most frequently rejected work.",
+      "confidence": "medium",
+      "evidence": [
+        {"anchor": "The user doesn't want to proceed with this tool use. The tool use was rejected", "session": "Expensify bounty, claude-code, right after Bash 'Save and reload to confirm US/Missouri persisted', 2026-11-15T01:18:36"},
+        {"anchor": "The user doesn't want to proceed with this tool use. The tool use was rejected", "session": "starreckon README, claude-code, right after a Bash that re-applied README.md and ran node --test tests/*.test.mjs, 2026-11-15T10:50:28"},
+        {"anchor": "[Request interrupted by user for tool use]", "session": "starreckon README, claude-code, 2026-11-15T10:54:13"},
+        {"anchor": "the run comman di s fie to leve on the fiel", "session": "starreckon README, claude-code, 2026-11-15T10:54:33"},
+        {"anchor": "work on 0din", "session": "0DIN, claude-code, after [Request interrupted by user], 2026-11-16T10:21:42"}
+      ],
+      "id": "F3",
+      "months_spanned": ["2026-11"],
+      "playbook_action": "State in one line what a mutating verification will do and what it costs before running it, and prefer read-only verification (inspect DOM/state) over save-then-reload or git-push-then-test; if a rejection happens, treat the rejected step as the user's preference and do not re-run it unchanged.",
+      "sessions_spanned": 3,
+      "shape": "correction-archaeology"
+    },
+    {
+      "claim": "The same misread of the user's question, followed by the same apology, is recorded six times across two dates - either a genuinely recurring misread or a replayed log; either way it is the most repeated exchange in the corpus.",
+      "confidence": "medium",
+      "evidence": [
+        {"anchor": "i di nofuicn say if it automatical pelae read wtf i said", "session": "Project Seal, codex, recorded at 2026-07-22T10:02:51, 10:03:02, 2026-07-23T05:30:44, 05:30:48, 15:10:27, 17:24:52"},
+        {"anchor": "Sorry-I misread the question the first time.", "session": "Project Seal, codex, identical reply at each of those timestamps"}
+      ],
+      "id": "F4",
+      "months_spanned": ["2026-07"],
+      "playbook_action": "When a dictated message is garbled, restate the interpreted request in one line and ask yes/no before acting, instead of answering and apologizing afterwards.",
+      "sessions_spanned": 1,
+      "shape": "correction-archaeology"
+    },
+    {
+      "claim": "Watching long jobs consumed many turns: each 30-minute Monitor expiry produced only a boilerplate notice and an immediate identical re-arm, with zero-to-four events of actual value per cycle.",
+      "confidence": "high",
+      "evidence": [
+        {"anchor": "Monitor expired after 30m with no events delivered. Re-arm it if you still need the watch.", "session": "ali-benchmark, claude-code, 2026-11-20T10:04:54, re-armed at 10:04:58"},
+        {"anchor": "Monitor expired after 30m with 1 event delivered.", "session": "ali-benchmark, claude-code, 2026-11-20T13:14:26, re-armed at 13:14:31"},
+        {"anchor": "Monitor expired after 30m with 3 events delivered.", "session": "ali-benchmark, claude-code, 2026-11-20T17:43:41, re-armed at 17:43:46"},
+        {"anchor": "Monitor expired after 30m with 4 events delivered.", "session": "ali-benchmark, claude-code, 2026-11-20T18:13:46, re-armed at 18:13:50"},
+        {"anchor": "expires in 30m unless the source ends first", "session": "every Monitor call in the subset carries timeout_ms 1800000"}
+      ],
+      "id": "F5",
+      "months_spanned": ["2026-11"],
+      "playbook_action": "Use one watcher over all logs with a timeout matching the job's expected duration, or have the sweep script write a done sentinel and watch that; never re-arm a monitor that has produced nothing in 30 minutes.",
+      "sessions_spanned": 1,
+      "shape": "token-sink"
+    },
+    {
+      "claim": "A large share of input budget went to verbatim re-injection of the same context: the same five-entry MEMORY.md block and the same several-hundred-word screen/browser instruction block were resent on nearly every turn.",
+      "confidence": "high",
+      "evidence": [
+        {"anchor": "Your memory (MEMORY.md):", "session": "OpenMausBot/Jasper, claude-code, repeated at least 5 times with identical entries, 2026-10-30"},
+        {"anchor": "Everything you do on screen happens in the built-in browser tab; there is no desktop, file or shell computer this turn.", "session": "OpenMausBot/Jasper, claude-code, repeated at least 6 times (07:34, 07:51, 07:57, 08:02, 08:05, 08:07, 08:25), 2026-10-30"},
+        {"anchor": "[What Jasper did in an earlier turn: no tool activity observed in this turn]", "session": "OpenMausBot gateway chat, repeated per failed turn"}
+      ],
+      "id": "F6",
+      "months_spanned": ["2026-10"],
+      "playbook_action": "Keep MEMORY.md to facts that change behavior (it is re-sent every turn); move anything longer than a line into topic notes, which the corpus shows are already loaded lazily.",
+      "sessions_spanned": 2,
+      "shape": "token-sink"
+    },
+    {
+      "claim": "Working style moved from prose-only reasoning with the browser described in text, to MCP app tools plus memory writes, to shell orchestration with background jobs, monitors and structured user questions, to live browser-profile automation.",
+      "confidence": "high",
+      "evidence": [
+        {"anchor": "The selector inspection is again hanging during ChatGPT's UI refresh", "session": "Project Seal, codex, no tool calls visible in excerpt, 2026-07-23T03:02:20"},
+        {"anchor": "Verified exactly as requested:", "session": "Project Seal, codex, browser state asserted in prose, 2026-07-23T03:02:37"},
+        {"anchor": "mcp__composio__COMPOSIO_SEARCH_TOOLS", "session": "OpenMausBot/Jasper, claude-code, 2026-10-30T07:02:35"},
+        {"anchor": "mcp__agents__memory_update", "session": "OpenMausBot/Jasper, claude-code, 2026-10-30T08:02:44"},
+        {"anchor": "[TOOL_USE Monitor]", "session": "ali-benchmark, claude-code, 2026-11-20T09:57:57 and repeatedly after"},
+        {"anchor": "[TOOL_USE AskUserQuestion]", "session": "ali-benchmark, claude-code, 2026-11-20T06:24:27"},
+        {"anchor": "colima start --cpu 6 --memory 8 --disk 60", "session": "ali-benchmark, claude-code, background Bash, 2026-11-20T06:24"},
+        {"anchor": "I opened Profile 11 and it stuck on a blank tab.", "session": "Mercor/claude-code, 2026-12-06T21:50:21"}
+      ],
+      "id": "F7",
+      "months_spanned": ["2026-07", "2026-10", "2026-11", "2026-12"],
+      "playbook_action": "Match the tool to the job's shape: monitors and background jobs for long sweeps, MCP tools for app data, browser automation only when no app tool exists - and prefer a tool over prose whenever a claim needs verification.",
+      "sessions_spanned": 4,
+      "shape": "tool-mix-drift"
+    },
+    {
+      "claim": "A whole conversation produced no useful output: five identical greetings, each answered with a no-tool-activity placeholder, then two hard failures and a retry that also failed.",
+      "confidence": "high",
+      "evidence": [
+        {"anchor": "User: hi / Assistant: [What Jasper did in an earlier turn: no tool activity observed in this turn]", "session": "OpenMausBot gateway chat, repeated 5 times"},
+        {"anchor": "Something went wrong and I couldn't finish this reply.", "session": "OpenMausBot gateway chat"},
+        {"anchor": "User: /retry / Assistant: Something went wrong and I couldn't finish this reply.", "session": "OpenMausBot gateway chat"}
+      ],
+      "id": "F8",
+      "months_spanned": ["2026-11"],
+      "playbook_action": "Stop after the second identical failure: surface the gateway error (hermes logs) instead of retrying, since retries consumed the turn and returned the same error.",
+      "sessions_spanned": 1,
+      "shape": "dead-end-session"
+    },
+    {
+      "claim": "The OmniCLI roster advertises verification tools - registry_search, consult_provider, verify_http, verify_code, analyze_python_security, verify_consensus - but the corpus never shows a single call to any of them, even in work whose whole subject is verification. Relatedly, the only test-suite invocation visible was rejected before it ran.",
+      "confidence": "medium",
+      "evidence": [
+        {"anchor": "Tools: bash, list_directory, find_files, search_code, read_file, write_file, edit_file, registry_search, consult_provider, verify_http, verify_code, analyze_python_security, verify_consensus", "session": "ali-benchmark, claude-code, OmniCLI banner in AF C3 trace.stdout, 2026-11-20T07:43"},
+        {"anchor": "node --test tests/*.test.mjs", "session": "starreckon README, claude-code, appears only inside a Bash call the user then rejected, 2026-11-15T10:50:28"}
+      ],
+      "id": "F9",
+      "months_spanned": ["2026-11"],
+      "playbook_action": "Either exercise the verify_* tools on real tasks or remove them from the roster; unused tool definitions cost tokens every turn and misrepresent capability. And make test runs cheap and read-only so they stop getting killed.",
+      "sessions_spanned": 2,
+      "shape": "coverage-gap"
+    }
+  ],
+  "playbook": [
+    "Treat infrastructure as part of the experiment: one shared relay with a global RPM throttle in front of every arm, void-and-rerun on endpoint failure, and no arm comparison until void rates match.",
+    "Hash the artifact before trusting an intervention: if an 'improved' candidate is byte-identical to stock, the result is void, not negative.",
+    "Verify the exact setting, not the mode label: read back the model name and the memory flag, never 'Pro selected'.",
+    "Watch long jobs with a single sentinel-file watcher whose timeout matches the expected duration; never re-arm a monitor that yielded nothing in 30 minutes.",
+    "Budget the sweep before launching it: calls x requests-per-minute gives hours; say the number out loud before starting.",
+    "Keep MEMORY.md to lines that change behavior; push everything else into lazily loaded topic notes.",
+    "Before a mutating verification (save, push, test), state in one line what it does and what it costs; prefer read-only checks since the human rejects the mutating ones.",
+    "When a dictated message is garbled, restate the interpreted request and ask yes/no before acting.",
+    "Fail fast on dead-end turns: after two identical errors, stop retrying and report the gateway error.",
+    "Keep the tool roster honest: every advertised tool should appear in real use, or be removed."
+  ]
+,
+  "session_count_estimate": 9
+}

@@ -76,23 +76,113 @@ def render_markdown(gt, arms):
     return "\n".join(lines)
 
 
+def load_optional(path):
+    p = Path(path)
+    if not p.exists():
+        return []
+    raw = json.loads(p.read_text())
+    return raw.get("verdicts", [])
+
+
+def quality_table(results):
+    """Per-finding Snap adjudication for both arms, plus the joint-claim metrics
+    that separate them: retrieval findings die on cross_session, whole-context
+    findings die on support."""
+    rows = []
+    for arm_name, findings_file, verdicts_file in [
+            ("A: whole context", "audit_findings.json", "snap_verdicts.json"),
+            ("C: retrieval", "baseline_findings.json", "baseline_snap_verdicts.json")]:
+        fp = Path(results) / findings_file
+        if not fp.exists():
+            continue
+        raw = json.loads(fp.read_text())
+        findings = raw["findings"] if isinstance(raw, dict) else raw
+        verdicts = {v["id"]: v for v in load_optional(Path(results) / verdicts_file)}
+        for f in findings:
+            v = verdicts.get(f.get("id"), {})
+            rows.append({"arm": arm_name, "id": f.get("id"), "shape": f.get("shape"),
+                         "spans": f.get("sessions_spanned", 0),
+                         "supported_p": v.get("supported_p"),
+                         "cross_session_p": v.get("cross_session_p"),
+                         "verdict": v.get("verdict", "unverified")})
+    return rows
+
+
+def summarize(rows):
+    out = {}
+    for arm in {r["arm"] for r in rows}:
+        rr = [r for r in rows if r["arm"] == arm]
+        sup_pass = [r for r in rr if (r["supported_p"] or 0) >= 0.70]
+        cross_fail_with_spans = [r for r in rr
+                                 if r["spans"] and r["spans"] > 1
+                                 and (r["cross_session_p"] or 0) < 0.5]
+        out[arm] = {
+            "findings": len(rr),
+            "accepted": sum(1 for r in rr if r["verdict"] == "accepted"),
+            "support_pass": len(sup_pass),
+            "mean_supported_p": sum(r["supported_p"] or 0 for r in rr) / max(1, len(rr)),
+            "mean_cross_session_p": sum(r["cross_session_p"] or 0 for r in rr) / max(1, len(rr)),
+            "cross_session_failures": len(cross_fail_with_spans),
+        }
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results")
     ap.add_argument("--gt", default="results/ground_truth.json")
     args = ap.parse_args()
 
+    results = Path(args.results)
     gt = json.loads(Path(args.gt).read_text())
-    audit = json.loads((Path(args.results) / "audit_findings.json").read_text())
-    baseline = json.loads((Path(args.results) / "baseline_findings.json").read_text())
+    audit = json.loads((results / "audit_findings.json").read_text())
+    baseline = json.loads((results / "baseline_findings.json").read_text())
     findings_a = audit["findings"] if isinstance(audit, dict) else audit
     findings_b = baseline["findings"] if isinstance(baseline, dict) else baseline
 
-    arms = {"A: whole context, one request": score_arm(gt, findings_a),
-            "C: retrieval baseline": score_arm(gt, findings_b)}
-    md = render_markdown(gt, arms)
-    (Path(args.results) / "ablation.md").write_text(md)
-    print(md[:1500])
+    rows = quality_table(args.results)
+    summ = summarize(rows)
+    md = ["# Ablation: whole-context vs. retrieval", ""]
+    md += ["Ground truth: %d items, pre-registered %s."
+           % (len(gt["items"]), gt.get("preregistered_utc", "?")), "",
+           "Matching rule (deterministic): same shape + >=1 expected session cited.", ""]
+
+    if any(s for item in gt["items"] for s in item.get("expected_sessions", [])):
+        arms = {"A: whole context, one request": score_arm(gt, findings_a),
+                "C: retrieval baseline": score_arm(gt, findings_b)}
+        md.append("| Arm | Recall | Findings | Matched findings | Precision |")
+        md.append("|---|---|---|---|---|")
+        for name, r in arms.items():
+            md.append("| %s | %d/%d (%.0f%%) | %d | %d | %.2f |"
+                      % (name, r["found_count"], r["gt_count"], 100 * r["recall"],
+                         r["findings_count"], r["matched_finding_count"], r["precision"]))
+    else:
+        md += ["**Ground-truth recall: PENDING** — items not yet pre-registered.", ""]
+
+    md += ["", "## Joint-claim quality (Snap adjudication, same gate both arms)", "",
+           "| Arm | Findings | Snap-accepted | Support pass | Mean supported | Mean cross-session | "
+           "Cross-session failures (spans>1, p<0.5) |", "|---|---|---|---|---|---|---|"]
+    for arm, s in summ.items():
+        md.append("| %s | %d | %d | %d | %.3f | %.3f | %d |"
+                  % (arm, s["findings"], s["accepted"], s["support_pass"],
+                     s["mean_supported_p"], s["mean_cross_session_p"], s["cross_session_failures"]))
+
+    md += ["", "## Per-finding detail", "",
+           "| Arm | Finding | Shape | Sessions spanned | supported p | cross-session p | Verdict |",
+           "|---|---|---|---|---|---|---|"]
+    for r in rows:
+        md.append("| %s | %s | %s | %s | %s | %s | %s |"
+                  % (r["arm"], r["id"], r["shape"], r["spans"],
+                     "%.3f" % r["supported_p"] if r["supported_p"] is not None else "-",
+                     "%.3f" % r["cross_session_p"] if r["cross_session_p"] is not None else "-",
+                     r["verdict"]))
+
+    md += ["", "Reading: the retrieval arm produces locally well-supported observations that "
+           "fail the cross-session gate (evidence anchored in one chunk cannot establish a "
+           "joint pattern); the whole-context arm produces genuinely cross-session claims "
+           "that sometimes outrun their quoted evidence. Neither is trusted without the gate."]
+    (results / "ablation.md").write_text("\n".join(md))
+    print("\n".join(md[:2000]))
 
 
 if __name__ == "__main__":

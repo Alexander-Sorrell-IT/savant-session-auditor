@@ -1,0 +1,642 @@
+{
+  "budget_tokens": 100000,
+  "spent_tokens": 99681,
+  "chunk_chars": 3000,
+  "passages_total": 2276,
+  "queries": {
+    "recurring-failure-mode": [
+      "error",
+      "failed",
+      "failure",
+      "again",
+      "retry",
+      "wrong",
+      "mistake",
+      "broke",
+      "bug"
+    ],
+    "correction-archaeology": [
+      "actually",
+      "instead",
+      "correction",
+      "wait",
+      "no",
+      "wrong",
+      "should",
+      "override",
+      "stop"
+    ],
+    "dead-end-session": [
+      "never",
+      "stuck",
+      "abandon",
+      "give",
+      "dead",
+      "again",
+      "keep",
+      "still",
+      "working"
+    ],
+    "token-sink": [
+      "tokens",
+      "usage",
+      "budget",
+      "cost",
+      "large",
+      "slow",
+      "long",
+      "context",
+      "many"
+    ],
+    "tool-mix-drift": [
+      "tool",
+      "switch",
+      "prefer",
+      "instead",
+      "now",
+      "before",
+      "changed",
+      "used",
+      "try"
+    ],
+    "coverage-gap": [
+      "missing",
+      "absent",
+      "never",
+      "gap",
+      "no",
+      "without",
+      "lack",
+      "omit",
+      "forgot"
+    ]
+  },
+  "retrieved_per_shape": {
+    "recurring-failure-mode": [
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 203,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "e7d5495d-d7cc-4329-b309-ac75a2285cba",
+        "source": "claude-code",
+        "ordinal": 4,
+        "tokens": 1300,
+        "bm25_round": 0
+      },
+      {
+        "session": "54235fd02b09",
+        "source": "codex",
+        "ordinal": 51,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 373,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 544,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 197,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 138,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 202,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "1a3f6c26-fc6a-450b-aa5c-6f6ae67fadfc",
+        "source": "claude-code",
+        "ordinal": 124,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 139,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "54235fd02b09",
+        "source": "codex",
+        "ordinal": 50,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "54235fd02b09",
+        "source": "codex",
+        "ordinal": 49,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "54235fd02b09",
+        "source": "codex",
+        "ordinal": 55,
+        "tokens": 246,
+        "bm25_round": 0
+      },
+      {
+        "session": "3c742d7a9919",
+        "source": "codex",
+        "ordinal": 1,
+        "tokens": 90,
+        "bm25_round": 0
+      }
+    ],
+    "correction-archaeology": [
+      {
+        "session": "c367bad6-6728-4d5d-a722-679bc7668757",
+        "source": "claude-code",
+        "ordinal": 46,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "54235fd02b09",
+        "source": "codex",
+        "ordinal": 38,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "1a3f6c26-fc6a-450b-aa5c-6f6ae67fadfc",
+        "source": "claude-code",
+        "ordinal": 109,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "c367bad6-6728-4d5d-a722-679bc7668757",
+        "source": "claude-code",
+        "ordinal": 39,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 481,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "54235fd02b09",
+        "source": "codex",
+        "ordinal": 45,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "54235fd02b09",
+        "source": "codex",
+        "ordinal": 40,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 59,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "54235fd02b09",
+        "source": "codex",
+        "ordinal": 7,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 141,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 7,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "1a3f6c26-fc6a-450b-aa5c-6f6ae67fadfc",
+        "source": "claude-code",
+        "ordinal": 299,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "2977a03c7120",
+        "source": "codex",
+        "ordinal": 30,
+        "tokens": 465,
+        "bm25_round": 0
+      },
+      {
+        "session": "5bb4954b3bb4",
+        "source": "codex",
+        "ordinal": 3,
+        "tokens": 155,
+        "bm25_round": 0
+      }
+    ],
+    "dead-end-session": [
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 352,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 148,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 147,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 425,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "c2c38550-0ff2-4c86-8bdf-910535fe2ec6",
+        "source": "claude-code",
+        "ordinal": 32,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 302,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 545,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 356,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "ebb1847a-9694-47da-bc8b-d03fa56f3fdc",
+        "source": "claude-code",
+        "ordinal": 8,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "1a3f6c26-fc6a-450b-aa5c-6f6ae67fadfc",
+        "source": "claude-code",
+        "ordinal": 59,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "e7d5495d-d7cc-4329-b309-ac75a2285cba",
+        "source": "claude-code",
+        "ordinal": 1,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "4848742c7fba",
+        "source": "codex",
+        "ordinal": 3,
+        "tokens": 144,
+        "bm25_round": 0
+      },
+      {
+        "session": "4c8a3d9a7b05",
+        "source": "codex",
+        "ordinal": 2,
+        "tokens": 153,
+        "bm25_round": 0
+      }
+    ],
+    "token-sink": [
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 84,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 269,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 38,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "1a3f6c26-fc6a-450b-aa5c-6f6ae67fadfc",
+        "source": "claude-code",
+        "ordinal": 255,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 206,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 33,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 133,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "049d3928266c",
+        "source": "codex",
+        "ordinal": 19,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "2977a03c7120",
+        "source": "codex",
+        "ordinal": 19,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "33d142633ad7",
+        "source": "codex",
+        "ordinal": 19,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "3603b98ab90f",
+        "source": "codex",
+        "ordinal": 19,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "70c2daf652c6",
+        "source": "codex",
+        "ordinal": 19,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "7b2c7bf298f0",
+        "source": "codex",
+        "ordinal": 19,
+        "tokens": 1034,
+        "bm25_round": 0
+      }
+    ],
+    "tool-mix-drift": [
+      {
+        "session": "54235fd02b09",
+        "source": "codex",
+        "ordinal": 37,
+        "tokens": 1034,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 80,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 134,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 143,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 164,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 251,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 124,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "1a3f6c26-fc6a-450b-aa5c-6f6ae67fadfc",
+        "source": "claude-code",
+        "ordinal": 402,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b",
+        "source": "claude-code",
+        "ordinal": 184,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 273,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 112,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "e73b182027e7",
+        "source": "codex",
+        "ordinal": 1,
+        "tokens": 710,
+        "bm25_round": 0
+      }
+    ],
+    "coverage-gap": [
+      {
+        "session": "e7d5495d-d7cc-4329-b309-ac75a2285cba",
+        "source": "claude-code",
+        "ordinal": 2,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 88,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 105,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 121,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 69,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 236,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 140,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 110,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "94d80f1df591",
+        "source": "codex",
+        "ordinal": 1,
+        "tokens": 526,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 51,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "d94708c2-c3bf-4579-995a-e73ee80d7530",
+        "source": "claude-code",
+        "ordinal": 31,
+        "tokens": 1485,
+        "bm25_round": 0
+      },
+      {
+        "session": "ef37055acf1b",
+        "source": "codex",
+        "ordinal": 2,
+        "tokens": 192,
+        "bm25_round": 0
+      },
+      {
+        "session": "f4586afc99e0",
+        "source": "codex",
+        "ordinal": 1,
+        "tokens": 1034,
+        "bm25_round": 0
+      }
+    ]
+  },
+  "method": "Okapi BM25 k1=1.5 b=0.75, top-40 passages per shape; equal per-shape budget share with round-robin redistribution of leftovers (no shape may get zero passages)"
+}
