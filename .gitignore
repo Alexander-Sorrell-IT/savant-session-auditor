@@ -1,0 +1,6 @@
+# Local-only artifacts. Never pushed.
+corpus/
+.env
+__pycache__/
+*.pyc
+.DS_Store
