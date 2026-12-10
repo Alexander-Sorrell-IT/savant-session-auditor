@@ -97,7 +97,12 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    findings = json.loads(Path(args.findings).read_text())["findings"]
+    fpath = Path(args.findings)
+    if not fpath.exists():
+        raise SystemExit("FATAL: %s not found — this script runs AFTER a live audit "
+                         "(python3 run_audit.py) not in dry-run." % fpath)
+    raw = json.loads(fpath.read_text())
+    findings = raw["findings"] if isinstance(raw, dict) else raw
     print("findings to adjudicate: %d" % len(findings))
 
     if args.dry_run:
