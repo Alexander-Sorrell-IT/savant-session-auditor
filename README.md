@@ -32,13 +32,17 @@ it — same corpus, same task, retrieval baseline vs. whole-context — with num
 
 ## Honest limits
 
-- Token counts are a disclosed chars/4 estimate until verified against SubQ's
-  `usage.prompt_tokens` on the first live run (the pipeline records the authoritative
-  number back into `corpus/manifest.json`).
+- Token counts use per-source chars/token ratios calibrated against SubQ's own
+  tokenizer on 2026-12-10 (claude-code 2.02, codex 2.90). The generic chars/4
+  heuristic undercounts JSON-dense session logs by up to 2x — it silently put the
+  first corpus build over Savant's 4M window. The authoritative count comes from
+  `usage.prompt_tokens` on the live run and is recorded in `corpus/manifest.json`.
 - The corpus is the operator's own session logs. It is never pushed; only code and
   `results/` are public.
 - Individual tool results are truncated at 2,000 characters, counted per session in
   the manifest.
+- Corpus: ~3.0M tokens / 85 sessions (recency-stratified, per-source share bounds),
+  sized with headroom under the 4M ceiling and the 5M-tokens/min input limit.
 
 ## Status
 

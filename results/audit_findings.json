@@ -1,0 +1,154 @@
+{
+  "corpus_months":  ["2026-07-12", "2026-12-07",  "2026-07-12 to 2026-12-07"],
+  "findings": [
+    {
+      "claim": "The same browser/profile deadlock recurred whenever the agent tried to drive the user's signed-in Chrome: the extension, the profile and the CDP port were never in one consistent place, and the agent kept asking the user to reconfigure instead of switching strategy.",
+      "confidence": "high",
+      "evidence": [
+        {
+          "anchor": "The current blocker is simple: the extension is enabled in Chrome **Profile 2**, while Profile 1 is currently active.",
+          "session": "df68bc1d75c6"
+        },
+        {
+          "anchor": "how di dyou lauch te brwoer iit si trahs  i tried to sign in via google an dnothign happen",
+          "session": "54235fd02b09"
+        },
+        {
+          "anchor": "which is hwy is adto open in the fuicn proieflei i todl you topoen in in",
+          "session": "c2c38550-0ff2-4c86-8bdf-910535fe2ec6"
+        }
+      ],
+      "id": "F1",
+      "months_spanned":  ["2026-07", "2026-12"],
+      "playbook_action": "Before any browser task, run one health check: same Chrome profile, signed-in account, extension enabled, CDP port answering. If it fails once, stop retrying the same path: switch to manual paste, or ask for one sign-in inside a dedicated debuggable profile. Never ask the user to 'just configure it' twice.",
+      "sessions_spanned": 5,
+      "shape": "recurring-failure-mode"
+    },
+    {
+      "claim": "The corpus contains the same long Project Seal conversation many times over. The identical opening user message appears in 14 session records, so the corpus's apparent 'work volume' is inflated by replays of one conversation.",
+      "confidence": "high",
+      "evidence": [
+        {
+          "anchor": "i wnat you to read the fodler on my desop seal and tell meonce you have done so",
+          "session": "df68bc1d75c6"
+        },
+        {
+          "anchor": "i wnat you to read the fodler on my desop seal and tell meonce you have done so",
+          "session": "7b2c7bf298f0"
+        },
+        {
+          "anchor": "i wnat you to read the fodler on my desop seal and tell meonce you have done so",
+          "session": "e8cb86863b03"
+        },
+        {
+          "anchor": "i wnat you to read the fodler on my desop seal and tell meonce you have done so",
+          "session": "a995e9277d46"
+        }
+      ],
+      "id": "F2",
+      "months_spanned":  ["2026-07"],
+      "playbook_action": "Deduplicate by conversation hash before any token or progress analysis. Keep one canonical session per conversation; treat replays as one data point, not 14.",
+      "sessions_spanned": 14,
+      "shape": "token-sink"
+    },
+    {
+      "claim": "The user repeatedly had to correct the same two things: read the code, not the README, and stop framing solo/hackathon-scale output as a weakness. The agent acknowledged each correction, then hit the same framing again in later sessions.",
+      "confidence": "high",
+      "evidence": [
+        {
+          "anchor": "did I fucking tell you to read the read me? I said read my work reading a goddamn read me. It's not reading the work that's reading the fucking summary file. I said read the fucking code.",
+          "session": "d94708c2-c3bf-4579-995a-e73ee80d7530"
+        },
+        {
+          "anchor": "You read four fucking programs that's it Fucking read the rest you lazy fuck you had four programs out of like 100 fucking repositories and said yeah this is enough.",
+          "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b"
+        }
+      ],
+      "id": "F3",
+      "months_spanned":  ["2026-10"],
+      "playbook_action": "When the user says 'read my work', start with code, tests and file trees, not READMEs. When describing solo output, state scope and speed as facts; never append 'no team' as a caveat unless the user asks about team work.",
+      "sessions_spanned": 2,
+      "shape": "correction-archaeology"
+    },
+    {
+      "claim": "Long sessions kept ending in the same no-money state: hundreds of records spent on planning, candidate generation and calibration, with the same closing summary 'not yet a money-making system'. The length did not convert into a scored Seal result.",
+      "confidence": "high",
+      "evidence": [
+        {
+          "anchor": "So yes, we have built much of the machinery. But until one question passes testing and receives approval, we should call it a promising system—not a money-making system.",
+          "session": "54235fd02b09"
+        },
+        {
+          "anchor": "we have not proven the money-making result until one candidate gets at least **2 wrong answers across 3 fresh GPT‑5.5 Pro Extended runs**.",
+          "session": "1a3f6c26-fc6a-450b-aa5c-6f6ae67fadfc"
+        },
+        {
+          "anchor": "The factory confirms **zero saved qualifying sessions and zero proven stumps**.",
+          "session": "df68bc1d75c6"
+        }
+      ],
+      "id": "F4",
+      "months_spanned":  ["2026-07", "2026-11"],
+      "playbook_action": "Put a hard stop on planning loops: after three turns with no newly scored artifact, force one official test run or close the line. Count only scored runs and paid approvals as progress.",
+      "sessions_spanned": 3,
+      "shape": "dead-end-session"
+    },
+    {
+      "claim": "Across the Seal sessions, the agent never recorded an official 2-of-3 GPT-5.5 failure: every observed attempt was answered correctly (0/7, then 9 valid attempts all correct). The work produced calibration and machinery, not a proven stump.",
+      "confidence": "high",
+      "evidence": [
+        {
+          "anchor": "Our observed stump rate is currently **0/7**.",
+          "session": "df68bc1d75c6"
+        },
+        {
+          "anchor": "GPT‑5.5 has answered all **9 valid attempts** correctly",
+          "session": "1a3f6c26-fc6a-450b-aa5c-6f6ae67fadfc"
+        },
+        {
+          "anchor": "Therefore, we have not yet produced a proven stump.",
+          "session": "54235fd02b09"
+        }
+      ],
+      "id": "F5",
+      "months_spanned":  ["2026-07", "2026-11"],
+      "playbook_action": "Instrument 'official runs' as a first-class number: three fresh chats, full responses, share links, 2/3 failures. Do not let probe generation, candidate cards or browser setup count as progress toward that number.",
+      "sessions_spanned": 3,
+      "shape": "coverage-gap"
+    },
+    {
+      "claim": "The tool mix shifted over the corpus from text-only Codex scan workers in July to browser/CDP automation and then to hosted-model benchmark orchestration with Docker and GitHub in November. The working style moved from parallel narrow scans to one long-running operator juggling infrastructure.",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "anchor": "I’m starting the assigned deep-scan discovery worker. I’ll read the required guidance and parent worklists first, then review only the specified repository target and write the complete worker artifact set under the provided deep-discovery directory.",
+          "session": "f579c54e1dd5"
+        },
+        {
+          "anchor": "The browser problem is solved: we now have a persistent Playwright connection to the correct account and can reliably fill, send, screenshot, and read GPT‑5.5 chats.",
+          "session": "1a3f6c26-fc6a-450b-aa5c-6f6ae67fadfc"
+        },
+        {
+          "anchor": "The full run is going on NVIDIA's Nemotron Ultra, launched at 01:21.",
+          "session": "838ed4f6-19da-4a7e-8001-ec1fb5b1387b"
+        }
+      ],
+      "id": "F6",
+      "months_spanned":  ["2026-07", "2026-11"],
+      "playbook_action": "Keep scanner work and operator work separate: parallel Codex workers for breadth, one orchestrator for browser and benchmark work, with explicit health checks before a long run. Do not let one long operator session absorb the whole budget without milestones.",
+      "sessions_spanned": 3,
+      "shape": "tool-mix-drift"
+    }
+  ],
+  "playbook": [
+    "Deduplicate sessions by conversation hash first: the same Project Seal conversation appears in 14 session records.",
+    "Use one browser identity per task: same profile, same signed-in account, extension enabled, CDP port answering. If that check fails once, switch to manual or ask for one sign-in; do not loop.",
+    "Measure only scored artifacts: official GPT-5.5 runs, paid approvals, graded benchmark attempts. Planning, candidate cards and browser setup are not progress.",
+    "Cap planning loops: after three turns without a newly scored artifact, force one official run or close the line.",
+    "When reading the user's work, start with code, tests and file trees. Never use READMEs as the primary read.",
+    "Describe solo output as scope and speed, not as 'no team' unless the user asks about team work.",
+    "For harness benchmarks, freeze dev/test splits before running, void infrastructure failures uniformly, and keep one shared throttle so no arm is penalized for provider limits.",
+    "For long-horizon agents, enforce deliverable-before-deadline and cap tool-result size; both directly address the observed 'quit before delivering' failures."
+  ],
+  "session_count_estimate": 85
+}
