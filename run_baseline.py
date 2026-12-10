@@ -118,7 +118,7 @@ def bm25_retrieve(passages, queries, budget_tokens):
                      "ordinal": passages[i]["ordinal"], "tokens": tok, "bm25_round": _round})
     manifest = {"budget_tokens": budget_tokens, "spent_tokens": spent,
                 "chunk_chars": CHUNK_CHARS, "passages_total": n,
-                "queries": queries, "retrieved_per_shape": {s: [] for s in queries},
+                "queries": queries, "retrieved_per_shape": per_shape,
                 "method": "Okapi BM25 k1=1.5 b=0.75, top-%d passages per shape; "
                           "equal per-shape budget share with round-robin redistribution "
                           "of leftovers (no shape may get zero passages)" % TOP_PASSAGES_PER_SHAPE}
