@@ -19,12 +19,15 @@ say "One request. No chunking. No embeddings. No retrieval — the repo has no v
 grep -c "api.subq.ai" run_audit.py | xargs echo "API call sites in the harness:"
 sleep 3
 
-say "Findings — pause on the browser failure mode (32 sessions, 4 months)."
+say "Findings, each with its Snap verdict — pause on the coverage gap (accepted, 0.997)."
 python3 - <<'PY'
 import json
 f = json.load(open('results/audit_findings.json'))['findings']
+v = {x['id']: x for x in json.load(open('results/snap_verdicts.json'))['verdicts']}
 for x in f:
-    print('[%s] %s (%d sessions, %s)' % (x['shape'], x['claim'][:90], x['sessions_spanned'], x['confidence']))
+    vv = v.get(x['id'], {})
+    tag = 'SNAP %s' % vv.get('verdict', '?').upper()
+    print('[%s] %-9s %s (%d sessions) — %s' % (x['shape'], tag, x['claim'][:75], x['sessions_spanned'], x['confidence']))
 PY
 sleep 4
 
