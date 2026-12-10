@@ -63,7 +63,7 @@ def chunk_corpus(corpus_dir):
             if len(chunk) < 200:
                 continue
             passages.append({"source": source, "session": sid, "ordinal": i // CHUNK_CHARS,
-                             "text": chunk, "tokens": estimate_tokens(chunk)})
+                             "text": chunk, "tokens": estimate_tokens(chunk, source)})
     return passages
 
 

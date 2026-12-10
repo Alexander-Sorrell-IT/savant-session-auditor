@@ -57,9 +57,19 @@ def scrub(text):
     return text
 
 
-def estimate_tokens(text):
-    """Conservative chars/4 heuristic. Labeled an estimate everywhere."""
-    return max(1, len(text) // 4)
+# Per-source chars-per-token calibration, measured against SubQ's own tokenizer
+# on 2026-12-10 (samples: claude-code 2.02, codex 2.80/3.53). The generic
+# chars/4 heuristic UNDERCOUNTS this corpus by up to 2x because session logs are
+# JSON-dense — with 4 chars/token the corpus silently exceeded Savant's 4M
+# window. Source-specific ratios keep the estimate honest; the authoritative
+# count is still usage.prompt_tokens from the first live run.
+CHARS_PER_TOKEN = {"claude-code": 2.02, "codex": 2.90}
+
+
+def estimate_tokens(text, source=None):
+    """Conservative token estimate. Labeled an estimate everywhere."""
+    cpt = CHARS_PER_TOKEN.get(source, 2.30)  # 2.30 = blended default
+    return max(1, int(len(text) / cpt))
 
 
 def as_text(content):
@@ -183,7 +193,7 @@ def inventory(sessions):
         text, truncated = render_session(source, sid, records)
         inv.append({"source": source, "session": sid, "path": path,
                     "mtime": path.stat().st_mtime,
-                    "est_tokens": estimate_tokens(text),
+                    "est_tokens": estimate_tokens(text, source),
                     "records": len(records),
                     "truncated_tool_results": truncated})
     return inv, errors
@@ -263,8 +273,10 @@ def main():
                             "for smaller newer ones; every excluded session is recorded"
                             % (args.max_share * 100),
         "tool_result_cap_chars": TOOL_RESULT_CAP,
-        "token_count_method": "chars/4 estimate, conservative; authoritative count is "
-                              "usage.prompt_tokens from SubQ on the first real API call",
+        "token_count_method": "per-source chars/token calibrated against SubQ's own tokenizer "
+                              "on 2026-12-10 (claude-code 2.02, codex 2.90; generic chars/4 "
+                              "undercounted JSON-dense logs by up to 2x); authoritative count "
+                              "is usage.prompt_tokens from SubQ on the first live call",
         "over_budget_or_unparsed": errors + [{"source": s["source"], "session": s["session"],
                                               "est_tokens": s["est_tokens"],
                                               "reason": "not-selected"}
