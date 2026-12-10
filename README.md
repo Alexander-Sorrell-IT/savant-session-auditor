@@ -44,7 +44,45 @@ it — same corpus, same task, retrieval baseline vs. whole-context — with num
 - Corpus: ~3.0M tokens / 85 sessions (recency-stratified, per-source share bounds),
   sized with headroom under the 4M ceiling and the 5M-tokens/min input limit.
 
+## Results (live, Thu Dec 10)
+
+| | Arm A — whole context | Arm C — retrieval baseline |
+|---|---|---|
+| Context sent (SubQ `usage.prompt_tokens`) | **2,561,048** | 68,046 |
+| Findings | 6 (all six shapes) | 9 |
+| Snap-accepted | 3 / 6 | 5 / 9 |
+| Mean cross-session probability at the gate | **0.876** | 0.570 |
+
+The arms fail in opposite directions, which is the result: retrieval findings die
+on the *cross-session* gate (chunk-anchored evidence cannot establish a joint
+pattern); whole-context findings die on *support* (claims that outrun their
+quotes). Neither arm is trusted without the gate. The run also produced a false
+positive — a corpus-duplication claim — that Snap rejected on probability and a
+deterministic fingerprint check falsified; both checks are in
+`results/verification_notes.md`.
+
+Reproduce: `build_corpus.py` → `run_audit.py` → `run_baseline.py` →
+`verify_findings.py` → `score_ablation.py` → `report.py` (and `render_demo.py`
+for the video).
+
+## Demo video
+
+`results/demo.mp4` (49s) is a **rendered replay, not a screen recording**: every
+line on screen is the live run's own output, drawn from `corpus/manifest.json`,
+`results/audit_findings.json`, `results/snap_verdicts.json` and
+`results/ablation.md`. The first caption says so on screen. An authentic
+screen-recorded version can be produced in one command on a machine with screen
+recording permission:
+
+```
+cd entry && osascript -e 'tell application "Terminal" to activate' \
+  -e 'tell application "Terminal" to do script "./demo.sh"' && \
+  screencapture -V 50 -l "$(osascript -e 'tell application "Terminal" to id of window 1')" demo.mov
+```
+
 ## Status
 
-Under construction for the December 15 deadline. `build_corpus.py` is done and
-deterministic; the audit harness and ablation land before the weekend.
+Under construction for the December 15 deadline. The pipeline, live results,
+adjudication, ablation, report and demo video are complete; pending operator
+decisions (ground-truth approval, one evidence quote) before the repo goes
+public.
