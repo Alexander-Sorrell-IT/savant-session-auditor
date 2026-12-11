@@ -87,6 +87,22 @@ def main():
     check("authoritative count recorded back into the manifest",
           man.get("verified_prompt_tokens") == 2561048)
 
+    # --- the "32 sessions, four months" claim in the auditor post ----------------------
+    browser_sessions, months = set(), set()
+    for s in man["sessions"]:
+        p = Path("corpus") / ("%s__%s.txt" % (s["source"], s["session"]))
+        if not p.exists():
+            continue
+        t = p.read_text()
+        m = re.search(r"ts=(\d{4}-\d{2})", t)
+        if re.search(r"(?i)(cdp|playwright|chrome profile|browser extension|remote-debugging|profile 1|profile 2)", t):
+            browser_sessions.add(s["session"])
+            if m:
+                months.add(m.group(1))
+    check("the post's '32 sessions in four months' claim re-derives from the corpus",
+          len(browser_sessions) == 32 and len(months) == 4,
+          "%d sessions across %s" % (len(browser_sessions), sorted(months)))
+
     # --- reproducibility ----------------------------------------------------------------
     r = subprocess.run([sys.executable, "run_audit.py", "--dry-run", "--corpus", "/nonexistent"],
                        capture_output=True, text=True)
