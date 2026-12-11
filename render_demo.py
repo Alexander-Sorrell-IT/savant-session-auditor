@@ -57,9 +57,11 @@ def build_cues():
 
     cues = []
 
-    def add(text, dur, color=WHITE):
-        cues.append((text, dur, color))
+    def add(text, dur, color=WHITE, size=34):
+        cues.append((text, dur, color, size))
 
+    add({"kind": "title", "title": "AGENT SESSION AUDITOR",
+         "sub": "85 sessions · 2,561,048 tokens · five months of agent logs · ONE request"}, 3.2)
     add("RENDERED REPLAY of the live run — every line is the run's own output", 2.5, ORANGE)
     add(">>> 85 sessions. %s tokens. Five months of my own agent logs."
         % format(m.get("verified_prompt_tokens", m["total_est_tokens"]), ","), 3.5, ORANGE)
@@ -106,19 +108,37 @@ def render(cues, outdir):
     outdir.mkdir(parents=True, exist_ok=True)
     for f in outdir.glob("*.png"):
         f.unlink()
-    font = load_font()
+    fonts = {}
+    def font_for(size):
+        if size not in fonts:
+            fonts[size] = load_font(size)
+        return fonts[size]
     approx_chars = max(20, (W - 160) // 19)
     srt, durations = [], []
     t = 0.0
-    for i, (text, dur, color) in enumerate(cues):
+    for i, cue in enumerate(cues):
+        text, dur, color, size = (cue + (34,))[:4] if isinstance(cue, tuple) else (cue, 3, WHITE, 34)
         img = Image.new("RGB", (W, H), BG)
         d = ImageDraw.Draw(img)
+        if isinstance(text, dict) and text.get("kind") == "title":
+            f_big = font_for(96)
+            f_sub = font_for(34)
+            tw = d.textlength(text["title"], font=f_big)
+            d.text(((W - tw) / 2, H / 2 - 130), text["title"], font=f_big, fill=ORANGE)
+            sw = d.textlength(text["sub"], font=f_sub)
+            d.text(((W - sw) / 2, H / 2 + 30), text["sub"], font=f_sub, fill=WHITE)
+            img.save(outdir / ("frame_%03d.png" % i))
+            srt.append("%d\n%s --> %s\n%s\n" % (i, srt_time(t), srt_time(t + dur), text["title"]))
+            durations.append(dur)
+            t += dur
+            continue
+        font = font_for(size)
         y = 80
         for line in wrap(text, approx_chars):
             d.text((80, y), line, font=font, fill=color)
             y += 46
         img.save(outdir / ("frame_%03d.png" % i))
-        srt.append("%d\n%s --> %s\n%s\n" % (i, srt_time(t), srt_time(t + dur), text))
+        srt.append("%d\n%s --> %s\n%s\n" % (i, srt_time(t), srt_time(t + dur), str(text)))
         durations.append(dur)
         t += dur
     Path("results/demo.srt").write_text("\n".join(srt), encoding="utf-8")

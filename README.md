@@ -69,7 +69,7 @@ for the video).
 
 ## Demo video
 
-`results/demo.mp4` (49s) is a **rendered replay, not a screen recording**: every
+`results/demo.mp4` (52s) is a **rendered replay, not a screen recording**: every
 line on screen is the live run's own output, drawn from `corpus/manifest.json`,
 `results/audit_findings.json`, `results/snap_verdicts.json` and
 `results/ablation.md`. The first caption says so on screen. An authentic

@@ -1,75 +1,79 @@
 0
-00:00:00,000 --> 00:00:02,500
-RENDERED REPLAY of the live run — every line is the run's own output
+00:00:00,000 --> 00:00:03,200
+AGENT SESSION AUDITOR
 
 1
-00:00:02,500 --> 00:00:06,000
->>> 85 sessions. 2,561,048 tokens. Five months of my own agent logs.
+00:00:03,200 --> 00:00:05,700
+RENDERED REPLAY of the live run — every line is the run's own output
 
 2
-00:00:06,000 --> 00:00:08,000
-sessions: 85   sources: claude-code, codex
+00:00:05,700 --> 00:00:09,200
+>>> 85 sessions. 2,561,048 tokens. Five months of my own agent logs.
 
 3
-00:00:08,000 --> 00:00:10,000
-estimated (per-source calibrated): 2,999,882
+00:00:09,200 --> 00:00:11,200
+sessions: 85   sources: claude-code, codex
 
 4
-00:00:10,000 --> 00:00:12,500
-authoritative (Savant usage.prompt_tokens): 2,561,048
+00:00:11,200 --> 00:00:13,200
+estimated (per-source calibrated): 2,999,882
 
 5
-00:00:12,500 --> 00:00:16,000
->>> One request. No chunking. No embeddings. No retrieval — the repo has no vector store.
+00:00:13,200 --> 00:00:15,700
+authoritative (Savant usage.prompt_tokens): 2,561,048
 
 6
-00:00:16,000 --> 00:00:18,500
->>> Findings, each with its Snap verdict — pause on the coverage gap (accepted, 0.997).
+00:00:15,700 --> 00:00:19,200
+>>> One request. No chunking. No embeddings. No retrieval — the repo has no vector store.
 
 7
-00:00:18,500 --> 00:00:21,000
-recurring-failure-mode   SNAP REJECTED The same browser/profile deadlock recurred whenever the agent tried to (5 sessions)
+00:00:19,200 --> 00:00:21,700
+>>> Findings, each with its Snap verdict — pause on the coverage gap (accepted, 0.997).
 
 8
-00:00:21,000 --> 00:00:23,500
-token-sink               SNAP REJECTED The corpus contains the same long Project Seal conversation many times (14 sessions)
+00:00:21,700 --> 00:00:24,200
+recurring-failure-mode   SNAP REJECTED The same browser/profile deadlock recurred whenever the agent tried to (5 sessions)
 
 9
-00:00:23,500 --> 00:00:26,000
-correction-archaeology   SNAP REJECTED The user repeatedly had to correct the same two things: read the code, (2 sessions)
+00:00:24,200 --> 00:00:26,700
+token-sink               SNAP REJECTED The corpus contains the same long Project Seal conversation many times (14 sessions)
 
 10
-00:00:26,000 --> 00:00:28,500
-dead-end-session         SNAP ACCEPTED Long sessions kept ending in the same no-money state: hundreds of reco (3 sessions)
+00:00:26,700 --> 00:00:29,200
+correction-archaeology   SNAP REJECTED The user repeatedly had to correct the same two things: read the code, (2 sessions)
 
 11
-00:00:28,500 --> 00:00:31,000
-coverage-gap             SNAP ACCEPTED Across the Seal sessions, the agent never recorded an official 2-of-3  (3 sessions)
+00:00:29,200 --> 00:00:31,700
+dead-end-session         SNAP ACCEPTED Long sessions kept ending in the same no-money state: hundreds of reco (3 sessions)
 
 12
-00:00:31,000 --> 00:00:33,500
-tool-mix-drift           SNAP ACCEPTED The tool mix shifted over the corpus from text-only Codex scan workers (3 sessions)
+00:00:31,700 --> 00:00:34,200
+coverage-gap             SNAP ACCEPTED Across the Seal sessions, the agent never recorded an official 2-of-3  (3 sessions)
 
 13
-00:00:33,500 --> 00:00:36,000
->>> Same job through retrieval, same model: 68,046 tokens.
+00:00:34,200 --> 00:00:36,700
+tool-mix-drift           SNAP ACCEPTED The tool mix shifted over the corpus from text-only Codex scan workers (3 sessions)
 
 14
-00:00:36,000 --> 00:00:38,000
-C: retrieval   9   5   8   0.822   0.570   0
+00:00:36,700 --> 00:00:39,200
+>>> Same job through retrieval, same model: 68,046 tokens.
 
 15
-00:00:38,000 --> 00:00:40,000
-A: whole context   6   3   3   0.675   0.876   1
+00:00:39,200 --> 00:00:41,200
+C: retrieval   9   5   8   0.822   0.570   0
 
 16
-00:00:40,000 --> 00:00:43,500
->>> It hallucinated a finding. The gate caught it. Both checks are in the repo.
+00:00:41,200 --> 00:00:43,200
+A: whole context   6   3   3   0.675   0.876   1
 
 17
-00:00:43,500 --> 00:00:47,000
-Agent Session Auditor — github.com/Alexander-Sorrell-IT/savant-session-audit
+00:00:43,200 --> 00:00:46,700
+>>> It hallucinated a finding. The gate caught it. Both checks are in the repo.
 
 18
-00:00:47,000 --> 00:00:49,000
+00:00:46,700 --> 00:00:50,200
+Agent Session Auditor — github.com/Alexander-Sorrell-IT/savant-session-audit
+
+19
+00:00:50,200 --> 00:00:52,200
 #BuiltWithSavant #contest
