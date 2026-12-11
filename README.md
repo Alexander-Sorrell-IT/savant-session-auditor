@@ -41,8 +41,10 @@ it — same corpus, same task, retrieval baseline vs. whole-context — with num
   `results/` are public.
 - Individual tool results are truncated at 2,000 characters, counted per session in
   the manifest.
-- Corpus: ~3.0M tokens / 85 sessions (recency-stratified, per-source share bounds),
-  sized with headroom under the 4M ceiling and the 5M-tokens/min input limit.
+- Corpus: 85 sessions / **2,561,048 tokens** (SubQ's own `usage.prompt_tokens`;
+  recency-stratified with per-source token-share bounds), sized with headroom
+  under the 4M ceiling and the 5M-tokens/min input limit. The earlier ~3.0M
+  figure was a calibrated estimate; the live count is authoritative.
 
 ## Results (live, Thu Dec 10)
 
