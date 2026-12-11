@@ -24,7 +24,7 @@ reach the report.
 ## How it uses Savant
 
 Savant (`subq-savant-1.4`, pinned — see `build_corpus.py` for why) reads the entire
-corpus in one request of ~2.5M tokens. The audit is **joint-distribution work**: the
+corpus in one request of **2,561,048 tokens** (SubQ `usage.prompt_tokens`). The audit is **joint-distribution work**: the
 signals only exist in the relationship between distant sessions, so no top-k
 retrieval pass can surface them. The repo ships the head-to-head ablation that proves
 it — same corpus, same task, retrieval baseline vs. whole-context — with numbers in
