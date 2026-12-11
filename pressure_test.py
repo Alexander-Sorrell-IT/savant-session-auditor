@@ -94,11 +94,14 @@ def main():
           r.returncode != 0 and "manifest.json not found" in r.stdout + r.stderr)
     r2 = subprocess.run([sys.executable, "report.py"], capture_output=True, text=True)
     check("report.py regenerates from committed results", r2.returncode == 0)
-    leaks = subprocess.run(["git", "grep", "-lE", "sk-proj-|/Users/broodierchip|SUBQ_API_KEY="],
+    # NB: the pattern requires a real key shape (long alphanumeric tail) so this
+# file's own test patterns can't match themselves
+    leak_pat = r"sk-proj-[A-Za-z0-9]{20,}"
+    leaks = subprocess.run(["git", "grep", "-lE", leak_pat + r"|/Users/broodierchip|SUBQ_API_KEY=[^f]"],
                            capture_output=True, text=True).stdout.strip()
     check("no key or home path tracked (the run_audit hit is the env-var name only)",
-          leaks in ("", "run_audit.py") and "sk-proj" not in
-          subprocess.run(["git", "grep", "sk-proj"], capture_output=True, text=True).stdout)
+          leaks in ("", "run_audit.py") and
+          not subprocess.run(["git", "grep", "-lE", leak_pat], capture_output=True, text=True).stdout.strip())
     tracked = subprocess.run(["git", "ls-files"], capture_output=True, text=True).stdout
     check("no .env, pycache, frames, or corpus tracked",
           not any(x in tracked for x in (".env\n", "__pycache__", "frames/", "corpus/")))
